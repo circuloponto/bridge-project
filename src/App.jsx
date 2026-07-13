@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
+import { useLang } from './i18n/index.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import CookieConsent from './components/CookieConsent.jsx'
@@ -26,6 +27,7 @@ function useRouteReset(mainRef, pathname) {
 }
 
 export default function App() {
+  const { t } = useLang()
   const mainRef = useRef(null)
   const { pathname } = useLocation()
   useRouteReset(mainRef, pathname)
@@ -33,7 +35,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to main content
+        {t.ui.skip}
       </a>
 
       <ScrollProgress />

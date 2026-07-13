@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { useLang } from '../i18n/index.jsx'
 
 /** Floating back-to-top button; appears once the page has been scrolled. */
 export default function BackToTop() {
+  const { t } = useLang()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export default function BackToTop() {
     <button
       type="button"
       className={`back-top${show ? ' is-visible' : ''}`}
-      aria-label="Back to top"
+      aria-label={t.ui.backTop}
       onClick={scrollTop}
       inert={!show}
     >

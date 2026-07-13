@@ -1,26 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, Link } from 'react-router-dom'
-import { ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { ArrowUpRight, Check, Globe, Menu, Plus, X } from 'lucide-react'
 import { NAV_ITEMS, QUICK_LINKS, MORE_ITEMS } from '../nav.js'
+import { useLang } from '../i18n/index.jsx'
+import { LANGS } from '../i18n/locales.js'
 import mark from '../assets/bridge-mark.png'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
-function Brand() {
+function Brand({ tagline }) {
   return (
-    <Link to="/" className="brand" aria-label="BRIDGE — home">
-      <img src={mark} alt="" width="38" height="38" />
+    <Link to="/" className="brand" aria-label="BRIDGE">
+      <img src={mark} alt="" width="54" height="54" />
       <span className="brand__name">
         BRIDGE
-        <span className="brand__tag">Supported Employment</span>
+        <span className="brand__tag">{tagline}</span>
       </span>
     </Link>
   )
 }
 
-/** "+" disclosure with the sections that don't fit the header bar. */
-function MoreDropdown() {
+/** Generic disclosure behaviour: closes on outside pointerdown and Escape. */
+function useDisclosure() {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const buttonRef = useRef(null)
@@ -46,6 +48,14 @@ function MoreDropdown() {
     }
   }, [open])
 
+  return { open, setOpen, rootRef, buttonRef }
+}
+
+/** "+" disclosure: full-width horizontal ribbon with the remaining pages. */
+function MoreRibbon() {
+  const { t } = useLang()
+  const { open, setOpen, rootRef, buttonRef } = useDisclosure()
+
   return (
     <li className="more" ref={rootRef}>
       <button
@@ -54,7 +64,7 @@ function MoreDropdown() {
         className={`more__toggle${open ? ' is-open' : ''}`}
         aria-expanded={open}
         aria-controls="more-menu"
-        aria-label="More sections"
+        aria-label={t.ui.moreSections}
         onClick={() => setOpen((v) => !v)}
       >
         <Plus size={17} strokeWidth={2.2} aria-hidden="true" />
@@ -63,17 +73,12 @@ function MoreDropdown() {
       <ul id="more-menu" className="more__panel" inert={!open}>
         {MORE_ITEMS.map((item, i) => (
           <li key={item.id} style={{ '--stagger': `${i * 50}ms` }}>
-            <NavLink
-              to={item.path}
-              className="more__link"
-              onClick={() => setOpen(false)}
-            >
+            <NavLink to={item.path} className="more__link" onClick={() => setOpen(false)}>
               <span className="more__icon" aria-hidden="true">
                 <item.icon size={19} strokeWidth={1.8} />
               </span>
               <span className="more__text">
-                <span className="more__label">{item.label}</span>
-                <span className="more__desc">{item.description}</span>
+                <span className="more__label">{t.nav[item.id]}</span>
               </span>
             </NavLink>
           </li>
@@ -83,7 +88,54 @@ function MoreDropdown() {
   )
 }
 
+/** Language switcher dropdown. */
+function LanguageSwitcher() {
+  const { t, lang, setLang } = useLang()
+  const { open, setOpen, rootRef, buttonRef } = useDisclosure()
+
+  return (
+    <div className="lang" ref={rootRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`lang__toggle${open ? ' is-open' : ''}`}
+        aria-expanded={open}
+        aria-controls="lang-menu"
+        aria-label={t.ui.language}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Globe size={16} strokeWidth={2} aria-hidden="true" />
+        <span className="lang__code">{lang.toUpperCase()}</span>
+      </button>
+
+      <ul id="lang-menu" className="lang__panel" inert={!open}>
+        {LANGS.map((l) => (
+          <li key={l.code}>
+            <button
+              type="button"
+              className="lang__option"
+              aria-current={l.code === lang ? 'true' : undefined}
+              lang={l.code}
+              onClick={() => {
+                setLang(l.code)
+                setOpen(false)
+              }}
+            >
+              <span className="lang__option-code" aria-hidden="true">
+                {l.code.toUpperCase()}
+              </span>
+              {l.name}
+              {l.code === lang && <Check size={15} aria-hidden="true" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function Header() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const overlayRef = useRef(null)
@@ -143,31 +195,32 @@ export default function Header() {
       className={`menu-overlay${open ? ' is-open' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Site menu"
+      aria-label={t.ui.menu}
       inert={!open}
     >
       <div className="container menu-overlay__inner">
         <div className="menu-overlay__top">
           <span className="brand" aria-hidden="true">
-            <img src={mark} alt="" width="38" height="38" />
+            <img src={mark} alt="" width="54" height="54" />
             <span className="brand__name">
               BRIDGE
-              <span className="brand__tag">Supported Employment</span>
+              <span className="brand__tag">{t.ui.tagline}</span>
             </span>
           </span>
           <button type="button" className="menu-close" onClick={() => setOpen(false)}>
             <X size={18} aria-hidden="true" />
-            <span>Close</span>
+            <span>{t.ui.close}</span>
           </button>
         </div>
 
         <div className="menu-overlay__body">
-          <nav aria-label="All pages">
+          <nav aria-label={t.ui.allPages}>
             <ol className="menu-list">
               {NAV_ITEMS.map((item, i) => (
                 <li key={item.id} style={{ '--stagger': `${i * 45}ms` }}>
                   <NavLink
                     to={item.path}
+                    end={item.path === '/'}
                     className="menu-list__link"
                     onClick={() => setOpen(false)}
                   >
@@ -181,8 +234,7 @@ export default function Header() {
                       aria-hidden="true"
                     />
                     <span className="menu-list__text">
-                      <span className="menu-list__label">{item.label}</span>
-                      <span className="menu-list__desc">{item.description}</span>
+                      <span className="menu-list__label">{t.nav[item.id]}</span>
                     </span>
                     <ArrowUpRight className="menu-list__arrow" size={20} aria-hidden="true" />
                   </NavLink>
@@ -192,16 +244,13 @@ export default function Header() {
           </nav>
 
           <aside className="menu-aside">
-            <p className="menu-aside__title">About the project</p>
-            <p>
-              BRIDGE builds pathways to inclusive employment across Europe
-              through the Supported Employment model.
-            </p>
-            <p className="menu-aside__title">Get in touch</p>
-            <a href="mailto:info@bridge-project.eu" className="menu-aside__mail">
-              info@bridge-project.eu
+            <p className="menu-aside__title">{t.ui.aboutMenuTitle}</p>
+            <p>{t.slogan}</p>
+            <p className="menu-aside__title">{t.ui.getInTouchMenu}</p>
+            <a href={`mailto:${t.contacts.email}`} className="menu-aside__mail">
+              {t.contacts.email}
             </a>
-            <p className="menu-aside__eu">Co-funded by the European Union</p>
+            <p className="menu-aside__eu">{t.ui.cofunded}</p>
           </aside>
         </div>
       </div>
@@ -212,32 +261,35 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container site-header__bar">
-        <Brand />
+        <Brand tagline={t.ui.tagline} />
 
-        <nav className="quick-nav" aria-label="Primary">
+        <nav className="quick-nav" aria-label={t.ui.menu}>
           <ul>
             {quickItems.map((item) => (
               <li key={item.id} className="quick-nav__item">
                 <NavLink to={item.path} end={item.path === '/'} className="quick-nav__link">
-                  {item.label}
+                  {t.nav[item.id]}
                 </NavLink>
               </li>
             ))}
-            <MoreDropdown />
+            <MoreRibbon />
           </ul>
         </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen(true)}
-        >
-          <Menu size={18} aria-hidden="true" />
-          <span>Menu</span>
-        </button>
+        <div className="site-header__actions">
+          <LanguageSwitcher />
+          <button
+            ref={toggleRef}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(true)}
+          >
+            <Menu size={18} aria-hidden="true" />
+            <span>{t.ui.menu}</span>
+          </button>
+        </div>
       </div>
 
       {overlay}

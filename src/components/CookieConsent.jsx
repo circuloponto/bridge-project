@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Cookie } from 'lucide-react'
+import { useLang } from '../i18n/index.jsx'
 
 const STORAGE_KEY = 'bridge-cookie-consent'
 
@@ -18,6 +19,7 @@ function readConsent() {
  * "Cookie preferences" button re-opens this banner at any time.
  */
 export default function CookieConsent() {
+  const { t } = useLang()
   const [visible, setVisible] = useState(() => !readConsent())
   const [expanded, setExpanded] = useState(false)
   const [analytics, setAnalytics] = useState(() => Boolean(readConsent()?.analytics))
@@ -47,7 +49,7 @@ export default function CookieConsent() {
     <div
       className="cookie-banner"
       role="region"
-      aria-label="Cookie consent"
+      aria-label={t.ui.cookie.title}
       data-expanded={expanded || undefined}
     >
       <div className="cookie-banner__head">
@@ -55,12 +57,8 @@ export default function CookieConsent() {
           <Cookie size={20} strokeWidth={1.8} />
         </span>
         <div>
-          <p className="cookie-banner__title">Cookies on this site</p>
-          <p className="cookie-banner__text">
-            We use essential cookies to make the site work. With your consent,
-            we would also use anonymous analytics to understand how the site is
-            used. No cookies are set for marketing.
-          </p>
+          <p className="cookie-banner__title">{t.ui.cookie.title}</p>
+          <p className="cookie-banner__text">{t.ui.cookie.text}</p>
         </div>
       </div>
 
@@ -71,8 +69,7 @@ export default function CookieConsent() {
               <input type="checkbox" checked disabled />
               <span className="switch__track" aria-hidden="true"></span>
               <span>
-                <strong>Essential</strong> — required for the site to function.
-                Always on.
+                <strong>{t.ui.cookie.essential}</strong> — {t.ui.cookie.essentialDesc}
               </span>
             </label>
           </li>
@@ -85,8 +82,7 @@ export default function CookieConsent() {
               />
               <span className="switch__track" aria-hidden="true"></span>
               <span>
-                <strong>Analytics</strong> — anonymous usage statistics that
-                help us improve the site.
+                <strong>{t.ui.cookie.analytics}</strong> — {t.ui.cookie.analyticsDesc}
               </span>
             </label>
           </li>
@@ -96,22 +92,22 @@ export default function CookieConsent() {
       <div className="cookie-banner__actions">
         {expanded ? (
           <button type="button" className="btn btn--primary btn--sm" onClick={() => save(analytics)}>
-            Save preferences
+            {t.ui.cookie.save}
           </button>
         ) : (
           <>
             <button type="button" className="btn btn--primary btn--sm" onClick={() => save(true)}>
-              Accept all
+              {t.ui.cookie.acceptAll}
             </button>
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => save(false)}>
-              Essential only
+              {t.ui.cookie.essentialOnly}
             </button>
             <button
               type="button"
               className="cookie-banner__customise"
               onClick={() => setExpanded(true)}
             >
-              Customise
+              {t.ui.cookie.customise}
             </button>
           </>
         )}

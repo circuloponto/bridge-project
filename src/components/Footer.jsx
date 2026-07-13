@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav.js'
+import { useLang } from '../i18n/index.jsx'
 import mark from '../assets/bridge-mark.png'
 import EuEmblem from './EuEmblem.jsx'
 
 export default function Footer() {
+  const { t } = useLang()
+
   const openCookieSettings = () => {
     window.dispatchEvent(new CustomEvent('bridge:open-cookies'))
   }
@@ -14,23 +17,20 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <span className="brand brand--footer">
-              <img src={mark} alt="" width="40" height="40" />
+              <img src={mark} alt="" width="54" height="54" />
               <span className="brand__name">
                 BRIDGE
-                <span className="brand__tag">Supported Employment</span>
+                <span className="brand__tag">{t.ui.tagline}</span>
               </span>
             </span>
-            <p>
-              A European cooperation project building pathways to inclusive
-              employment — for people, professionals, employers and policy.
-            </p>
+            <p>{t.slogan}</p>
           </div>
 
-          <nav className="footer__nav" aria-label="Footer">
+          <nav className="footer__nav" aria-label={t.ui.menu}>
             <ul>
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <Link to={item.path}>{item.label}</Link>
+                  <Link to={item.path}>{t.nav[item.id]}</Link>
                 </li>
               ))}
             </ul>
@@ -38,33 +38,24 @@ export default function Footer() {
 
           <div className="footer__eu">
             <div className="footer__eu-flag">
-              <EuEmblem title="Flag of the European Union" className="footer__emblem" />
-              <p>
-                <strong>Co-funded by</strong>
-                <br />
-                the European Union
-              </p>
+              <EuEmblem title="European Union" className="footer__emblem" />
+              <p>{t.ui.cofunded}</p>
             </div>
-            <p className="footer__disclaimer">
-              Views and opinions expressed are those of the author(s) only and
-              do not necessarily reflect those of the European Union or the
-              granting authority. Neither the European Union nor the granting
-              authority can be held responsible for them.
-            </p>
-            <p className="footer__ref">Project no. 2026-1-PT01-KA220-ADU-000000</p>
+            <p className="footer__disclaimer">{t.ui.disclaimer}</p>
+            <p className="footer__ref">{t.ui.projectNo}</p>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <p>© 2026 BRIDGE Project. All rights reserved.</p>
+          <p>{t.ui.rights}</p>
           <ul className="footer__legal">
             <li>
               <button type="button" onClick={openCookieSettings}>
-                Cookie preferences
+                {t.ui.cookiePrefs}
               </button>
             </li>
             <li>
-              <Link to="/contacts">Privacy &amp; contact</Link>
+              <Link to="/contacts">{t.nav.contacts}</Link>
             </li>
           </ul>
         </div>

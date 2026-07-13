@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { NAV_ITEMS } from './nav.js'
+import { useLang } from './i18n/index.jsx'
 import useReveal from './hooks/useReveal.js'
 import Hero from './components/Hero.jsx'
+import About from './components/About.jsx'
 import Objectives from './components/Objectives.jsx'
 import TargetGroups from './components/TargetGroups.jsx'
 import Activities from './components/Activities.jsx'
@@ -12,11 +14,9 @@ import Partners from './components/Partners.jsx'
 import News from './components/News.jsx'
 import Contacts from './components/Contacts.jsx'
 
-const SITE_TITLE = 'BRIDGE — Supported Employment | Co-funded by the European Union'
-
 function usePageMeta(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} — BRIDGE Supported Employment` : SITE_TITLE
+    document.title = title ? `${title} — BRIDGE` : 'BRIDGE — Bridging Resources for Informal Disability careGiver Empowerment'
     if (description) {
       document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     }
@@ -40,6 +40,7 @@ function Page({ title, description, children }) {
 /* ------------------------------------------------------------------ home */
 
 function ExploreGrid() {
+  const { t } = useLang()
   const ref = useReveal()
   const items = NAV_ITEMS.filter((item) => item.id !== 'home')
 
@@ -47,8 +48,7 @@ function ExploreGrid() {
     <section ref={ref} className="section explore" aria-labelledby="explore-title">
       <div className="container">
         <div className="section-header" data-reveal>
-          <p className="kicker">The project at a glance</p>
-          <h2 id="explore-title">Explore BRIDGE</h2>
+          <h2 id="explore-title">{t.ui.exploreTitle}</h2>
         </div>
 
         <ul className="explore__grid">
@@ -59,8 +59,7 @@ function ExploreGrid() {
                   <item.icon size={24} strokeWidth={1.8} />
                 </span>
                 <span className="explore__text">
-                  <span className="explore__label">{item.label}</span>
-                  <span className="explore__desc">{item.description}</span>
+                  <span className="explore__label">{t.nav[item.id]}</span>
                 </span>
                 <ArrowUpRight className="explore__arrow" size={19} aria-hidden="true" />
               </Link>
@@ -73,13 +72,12 @@ function ExploreGrid() {
 }
 
 export function HomePage() {
-  usePageMeta(
-    null,
-    'BRIDGE is a European cooperation project building pathways to inclusive employment. We connect people with disabilities, employers and professionals through the Supported Employment model.',
-  )
+  const { t } = useLang()
+  usePageMeta(null, t.slogan)
   return (
     <>
       <Hero />
+      <About />
       <ExploreGrid />
     </>
   )
@@ -88,74 +86,63 @@ export function HomePage() {
 /* ----------------------------------------------------------- inner pages */
 
 export function ObjectivesPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Objectives"
-      description="Four commitments guide the BRIDGE project: access to the open labour market, capacity building, employer engagement and policy change."
-    >
+    <Page title={t.nav.objectives} description={t.objectives.general}>
       <Objectives />
     </Page>
   )
 }
 
 export function TargetGroupsPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Target groups"
-      description="BRIDGE works with jobseekers facing barriers, employment professionals, employers and policy makers."
-    >
+    <Page title={t.nav['target-groups']} description={t.targetGroups.intro}>
       <TargetGroups />
     </Page>
   )
 }
 
 export function ActivitiesPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Activities"
-      description="Five work packages take BRIDGE from research to training, pilot job placements and policy dialogue."
-    >
+    <Page title={t.nav.activities} description={t.activities.intro}>
       <Activities />
     </Page>
   )
 }
 
 export function ResultsPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Results"
-      description="Open-licence outputs of the BRIDGE project: research report, training toolkit, employer guide and policy recommendations."
-    >
+    <Page title={t.nav.results} description={t.results.intro}>
       <Results />
     </Page>
   )
 }
 
 export function PartnersPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Partners"
-      description="Six organisations from six EU countries form the BRIDGE consortium."
-    >
+    <Page title={t.nav.partners} description={t.about.paragraphs[3]}>
       <Partners />
     </Page>
   )
 }
 
 export function NewsPage() {
+  const { t } = useLang()
   return (
-    <Page title="News" description="Latest news and updates from the BRIDGE project.">
+    <Page title={t.nav.news} description={t.news[0]?.title}>
       <News />
     </Page>
   )
 }
 
 export function ContactsPage() {
+  const { t } = useLang()
   return (
-    <Page
-      title="Contacts"
-      description="Get in touch with the BRIDGE project team — questions, partnership ideas or press enquiries."
-    >
+    <Page title={t.nav.contacts} description={`${t.contacts.email} · ${t.contacts.address}`}>
       <Contacts />
     </Page>
   )

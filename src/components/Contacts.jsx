@@ -1,27 +1,11 @@
 import { useState } from 'react'
 import { Mail, MapPin, Phone, Send } from 'lucide-react'
 import useReveal from '../hooks/useReveal.js'
+import { useLang } from '../i18n/index.jsx'
 import SectionHeader from './SectionHeader.jsx'
 
-const CONTACT_EMAIL = 'info@bridge-project.eu'
-
-/* lucide-react dropped brand icons, so LinkedIn ships inline */
-function LinkedinIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="currentColor"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z" />
-    </svg>
-  )
-}
-
 export default function Contacts() {
+  const { t } = useLang()
   const ref = useReveal()
   const [sent, setSent] = useState(false)
 
@@ -33,7 +17,7 @@ export default function Contacts() {
     const body = encodeURIComponent(
       `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`,
     )
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${t.contacts.email}?subject=${subject}&body=${body}`
     setSent(true)
   }
 
@@ -43,75 +27,72 @@ export default function Contacts() {
         <div className="contacts__info">
           <SectionHeader
             index="08"
-            kicker="Contacts"
-            title={<span id="contacts-title">Talk to the team</span>}
-            lead="Questions, partnership ideas or press enquiries — we answer every message."
+            kicker={t.nav.contacts}
+            title={<span id="contacts-title">{t.nav.contacts}</span>}
           />
 
           <address className="contacts__list" data-reveal>
-            <a className="contacts__item" href={`mailto:${CONTACT_EMAIL}`}>
+            <a className="contacts__item" href={`mailto:${t.contacts.email}`}>
               <span className="contacts__icon" aria-hidden="true">
                 <Mail size={20} strokeWidth={1.8} />
               </span>
-              {CONTACT_EMAIL}
-            </a>
-            <a className="contacts__item" href="tel:+351210000000">
-              <span className="contacts__icon" aria-hidden="true">
-                <Phone size={20} strokeWidth={1.8} />
-              </span>
-              +351 210 000 000
+              {t.contacts.email}
             </a>
             <p className="contacts__item">
               <span className="contacts__icon" aria-hidden="true">
                 <MapPin size={20} strokeWidth={1.8} />
               </span>
-              Rua do Exemplo 123, 1000-001 Lisboa, Portugal
+              {t.contacts.address}
             </p>
-            <a
-              className="contacts__item"
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <p className="contacts__item">
               <span className="contacts__icon" aria-hidden="true">
-                <LinkedinIcon />
+                <Phone size={20} strokeWidth={1.8} />
               </span>
-              Follow BRIDGE on LinkedIn
-            </a>
+              <span>
+                {t.contacts.phoneLabel}{' '}
+                <a href={`tel:${t.contacts.phones[0].replace(/\s/g, '')}`}>
+                  {t.contacts.phones[0]}
+                </a>
+                {'; '}
+                <a href={`tel:${t.contacts.phones[1].replace(/\s/g, '')}`}>
+                  {t.contacts.phones[1]}
+                </a>
+              </span>
+            </p>
           </address>
         </div>
 
         <form className="contact-form" data-reveal onSubmit={handleSubmit}>
-          <h3 className="contact-form__title">Send us a message</h3>
+          <h3 className="contact-form__title">{t.ui.form.title}</h3>
 
           <div className="contact-form__row">
             <div className="field">
-              <label htmlFor="cf-name">Name</label>
+              <label htmlFor="cf-name">{t.ui.form.name}</label>
               <input id="cf-name" name="name" type="text" autoComplete="name" required />
             </div>
             <div className="field">
-              <label htmlFor="cf-email">Email</label>
+              <label htmlFor="cf-email">{t.ui.form.email}</label>
               <input id="cf-email" name="email" type="email" autoComplete="email" required />
             </div>
           </div>
 
           <div className="field">
-            <label htmlFor="cf-subject">Subject</label>
+            <label htmlFor="cf-subject">{t.ui.form.subject}</label>
             <input id="cf-subject" name="subject" type="text" required />
           </div>
 
           <div className="field">
-            <label htmlFor="cf-message">Message</label>
+            <label htmlFor="cf-message">{t.ui.form.message}</label>
             <textarea id="cf-message" name="message" rows="5" required></textarea>
           </div>
 
           <button type="submit" className="btn btn--primary">
-            Send message
+            {t.ui.form.send}
             <Send size={16} aria-hidden="true" />
           </button>
 
           <p role="status" className="contact-form__status">
-            {sent ? 'Your email app should now open with the message ready to send.' : ''}
+            {sent ? t.ui.form.sent : ''}
           </p>
         </form>
       </div>
