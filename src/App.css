@@ -581,21 +581,14 @@
 }
 
 @media (max-width: 760px) {
-  /* the four text links hide on small screens; the "+" ribbon stays */
-  .quick-nav__item {
+  /* Once the quick links collapse there's nothing left but the "+", which just
+     duplicates the Menu button — so drop the whole quick-nav and keep Menu. */
+  .quick-nav {
     display: none;
-  }
-
-  .quick-nav > ul {
-    gap: 0.75rem;
   }
 
   .brand__tag {
     display: none;
-  }
-
-  .more__link {
-    width: 15rem;
   }
 }
 
@@ -810,25 +803,10 @@
   gap: clamp(2rem, 5vw, 4rem);
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 1rem 0.45rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-  box-shadow: var(--shadow-sm);
+.hero__eu {
+  width: auto;
+  height: 46px;
   margin-bottom: 1.75rem;
-}
-
-.hero__badge-flag {
-  width: 27px;
-  height: 18px;
-  border-radius: 3px;
 }
 
 .hero h1 {
@@ -1519,6 +1497,21 @@
   flex-direction: column;
 }
 
+.partner__logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 64px;
+  margin-bottom: 1.4rem;
+}
+
+.partner__logo img {
+  max-height: 100%;
+  max-width: 80%;
+  width: auto;
+  object-fit: contain;
+}
+
 .partner h3 {
   font-size: 1.08rem;
   margin-bottom: 0.65rem;
@@ -1888,25 +1881,15 @@ a.contacts__item:hover .contacts__icon {
   font-weight: 500;
 }
 
-.footer__eu-flag {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.footer__emblem {
-  width: 66px;
-  height: 44px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.footer__eu-flag p {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.3;
+/* Official POS badge is designed for light backgrounds — sit it on a
+   white card so it reads correctly over the dark footer. */
+.footer__eu-badge {
+  width: auto;
+  height: 54px;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 1.1rem;
 }
 
 .footer__disclaimer {

@@ -9,14 +9,11 @@ import mark from '../assets/bridge-mark.png'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
-function Brand({ tagline }) {
+function Brand() {
   return (
     <Link to="/" className="brand" aria-label="BRIDGE">
       <img src={mark} alt="" width="54" height="54" />
-      <span className="brand__name">
-        BRIDGE
-        <span className="brand__tag">{tagline}</span>
-      </span>
+      <span className="brand__name">BRIDGE</span>
     </Link>
   )
 }
@@ -202,10 +199,7 @@ export default function Header() {
         <div className="menu-overlay__top">
           <span className="brand" aria-hidden="true">
             <img src={mark} alt="" width="54" height="54" />
-            <span className="brand__name">
-              BRIDGE
-              <span className="brand__tag">{t.ui.tagline}</span>
-            </span>
+            <span className="brand__name">BRIDGE</span>
           </span>
           <button type="button" className="menu-close" onClick={() => setOpen(false)}>
             <X size={18} aria-hidden="true" />
@@ -261,7 +255,7 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container site-header__bar">
-        <Brand tagline={t.ui.tagline} />
+        <Brand />
 
         <nav className="quick-nav" aria-label={t.ui.menu}>
           <ul>

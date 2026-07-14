@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import useReveal from '../hooks/useReveal.js'
 import { useLang } from '../i18n/index.jsx'
+import { PARTNER_LOGOS } from '../partnerLogos.js'
 import SectionHeader from './SectionHeader.jsx'
 
 export default function Partners() {
@@ -19,6 +20,9 @@ export default function Partners() {
         <ul className="partners-grid">
           {t.partners.map((p, i) => (
             <li key={p.url} className="partner" data-reveal style={{ '--stagger': `${(i % 3) * 80}ms` }}>
+              <div className="partner__logo">
+                <img src={PARTNER_LOGOS[i]} alt={p.name} loading="lazy" />
+              </div>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
               <a

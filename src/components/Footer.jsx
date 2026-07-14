@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav.js'
 import { useLang } from '../i18n/index.jsx'
+import { EU_BADGE } from '../i18n/euBadge.js'
 import mark from '../assets/bridge-mark.png'
-import EuEmblem from './EuEmblem.jsx'
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   const openCookieSettings = () => {
     window.dispatchEvent(new CustomEvent('bridge:open-cookies'))
@@ -18,10 +18,7 @@ export default function Footer() {
           <div className="footer__brand">
             <span className="brand brand--footer">
               <img src={mark} alt="" width="54" height="54" />
-              <span className="brand__name">
-                BRIDGE
-                <span className="brand__tag">{t.ui.tagline}</span>
-              </span>
+              <span className="brand__name">BRIDGE</span>
             </span>
             <p>{t.slogan}</p>
           </div>
@@ -37,10 +34,12 @@ export default function Footer() {
           </nav>
 
           <div className="footer__eu">
-            <div className="footer__eu-flag">
-              <EuEmblem title="European Union" className="footer__emblem" />
-              <p>{t.ui.cofunded}</p>
-            </div>
+            <img
+              className="footer__eu-badge"
+              src={EU_BADGE[lang]}
+              alt={t.ui.cofunded}
+              width="240"
+            />
             <p className="footer__disclaimer">{t.ui.disclaimer}</p>
             <p className="footer__ref">{t.ui.projectNo}</p>
           </div>

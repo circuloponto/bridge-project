@@ -2,21 +2,24 @@ import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import useReveal from '../hooks/useReveal.js'
 import { useLang } from '../i18n/index.jsx'
+import { EU_BADGE } from '../i18n/euBadge.js'
 import mark from '../assets/bridge-mark.png'
-import EuEmblem from './EuEmblem.jsx'
 
 export default function Hero() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const ref = useReveal()
 
   return (
     <section ref={ref} className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
-          <p className="hero__badge" data-reveal>
-            <EuEmblem className="hero__badge-flag" />
-            {t.ui.cofunded}
-          </p>
+          <img
+            className="hero__eu"
+            src={EU_BADGE[lang]}
+            alt={t.ui.cofunded}
+            width="220"
+            data-reveal
+          />
 
           <h1 id="hero-title" data-reveal style={{ '--stagger': '80ms' }}>
             {t.slogan}
