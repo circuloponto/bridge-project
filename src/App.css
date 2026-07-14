@@ -1501,15 +1501,28 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  height: 64px;
+  /* tall enough to hold the largest per-logo height (see partnerLogos.js) */
+  height: 84px;
   margin-bottom: 1.4rem;
 }
 
+/* per-logo height comes from an inline style; width follows the aspect ratio */
 .partner__logo img {
-  max-height: 100%;
-  max-width: 80%;
   width: auto;
+  max-width: 100%;
   object-fit: contain;
+}
+
+/* inline SVG logo: CSS height overrides the SVG's own width/height attrs,
+   and its viewBox handles the scaling */
+.partner__logo-svg {
+  display: flex;
+}
+
+.partner__logo-svg svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
 }
 
 .partner h3 {

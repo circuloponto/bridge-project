@@ -21,7 +21,22 @@ export default function Partners() {
           {t.partners.map((p, i) => (
             <li key={p.url} className="partner" data-reveal style={{ '--stagger': `${(i % 3) * 80}ms` }}>
               <div className="partner__logo">
-                <img src={PARTNER_LOGOS[i]} alt={p.name} loading="lazy" />
+                {PARTNER_LOGOS[i].svg ? (
+                  <span
+                    className="partner__logo-svg"
+                    style={{ height: `${PARTNER_LOGOS[i].h}px` }}
+                    role="img"
+                    aria-label={p.name}
+                    dangerouslySetInnerHTML={{ __html: PARTNER_LOGOS[i].svg }}
+                  />
+                ) : (
+                  <img
+                    src={PARTNER_LOGOS[i].src}
+                    alt={p.name}
+                    loading="lazy"
+                    style={{ height: `${PARTNER_LOGOS[i].h}px` }}
+                  />
+                )}
               </div>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
