@@ -29,7 +29,7 @@ export default {
 
   objectives: {
     generalTitle: `General Objective`,
-    general: `The BRIDGE project aims to empower informal caregivers of persons with disabilities through innovative, accessible, and culturally adapted digital tools, strengthening their caregiving skills, resilience, confidence, and ability to manage daily responsibilities more effectively. The project also seeks to raise awareness among professionals working with persons with disabilities and their families and support them by providing complementary resources that help reduce caregiver burden and improve the quality of care.`,
+    general: `The BRIDGE project aims to empower informal caregivers of persons with disabilities through innovative, accessible, and culturally adapted digital tools, strengthening their caregiving skills, resilience, confidence, and ability to manage daily responsibilities more effectively. The project also seeks to raise awareness among professionals working with persons with disabilities and their families, while supporting them with complementary resources that help reduce caregiver burden and improve the quality of care`,
     specificTitle: `Specific Objectives:`,
     specific: [
       `Identify skills needs, support gaps, and existing initiatives for informal caregivers of persons with disabilities in the partner countries.`,
@@ -55,7 +55,7 @@ export default {
       },
       {
         title: `Persons with Disabilities`,
-        text: `Indirect beneficiaries and the ultimate focus of the project. By empowering informal caregivers and strengthening support networks, BRIDGE contributes to improved quality of care, greater autonomy, stronger emotional support, and enhanced social participation for persons with disabilities.`,
+        text: `Indirect beneficiaries and the ultimate focus of the project. By empowering informal caregivers and strengthening support networks, BRIDGE contributes to improving the quality of care, greater autonomy, stronger emotional support, and enhanced social participation for persons with disabilities.`,
       },
       {
         title: `Stakeholders and Support Networks`,
@@ -85,17 +85,17 @@ export default {
       },
       {
         title: `Dissemination and Exploitation`,
-        text: `Organisation of three BRIDGE Info Days — one in Bulgaria, one in Lithuania, and one in Romania — and a Final Conference in Portugal to present project results, promote uptake of resources, and create spaces for dialogue on the role of informal caregivers in disability, long-term care, and adult education policies.`,
+        text: `Organisation of three BRIDGE Info Days — one in Bulgaria, one in Lithuania, and one in Romania — and a Final Conference in Portugal to present project results, promote uptake of resources, and create spaces for dialogue on the role of informal caregivers in policies related to disability, long-term care, and adult education.`,
       },
     ],
   },
 
   results: {
-    intro: `The BRIDGE project produces concrete results that strengthen the empowerment, recognition, and support of informal caregivers of persons with disabilities, while contributing to improved quality of care and more inclusive and sustainable support systems.`,
+    intro: `The BRIDGE project produces concrete results that strengthen the empowerment, recognition, and support of informal caregivers of persons with disabilities, while contributing to improved quality of care and to more inclusive and sustainable support systems.`,
     tangibleTitle: `Tangible Results`,
     tangible: [
       { title: `Project Website`, text: `a digital communication platform providing project information, news, results, and access to the main resources developed.` },
-      { title: `Informational Materials`, text: `brochures, digital content, and dissemination resources designed to increase project visibility and raise stakeholder awareness.` },
+      { title: `Informational Materials`, text: `brochures, digital content, and dissemination resources designed to increase project visibility and raise awareness among stakeholders.` },
       { title: `Needs Analysis Reports`, text: `four national reports and one joint report based on desk research and interviews with professionals.` },
       { title: `Self-Help Learning and Support Programme`, text: `six modules and up to twenty-four lessons to support informal caregivers in developing practical skills, resilience, self-care, and knowledge of rights, support measures, and resources.` },
       { title: `Multilingual E-Manual`, text: `a digital manual supporting autonomous learning, with accessible content adapted to the contexts of the partner countries.` },
@@ -161,9 +161,9 @@ export default {
       paragraphs: [
         `On 20 and 21 January 2026, the first Transnational Project Meeting of the BRIDGE Project – Bridging Resources for Informal Disability careGiver Empowerment through digital tools – took place in Porto, Portugal. The project is funded by the Erasmus+ Programme under KA220-ADU – Cooperation Partnerships in Adult Education.`,
         `The meeting was held at the Atmosfera M venue in Porto and brought together consortium partners from Portugal, Bulgaria, Lithuania and Romania: CONSULTIS, AEIPS, RUMO, BIST, VRC and HAO. This first meeting was a key moment to consolidate the project’s shared vision, align management and quality procedures, clarify responsibilities and define the next implementation steps.`,
-        `Over the two days, partners presented their organisations and their experience in supporting informal caregivers, persons with disabilities and adult education contexts. CONSULTIS, as project coordinator, presented the overall framework of BRIDGE, including its objectives, target groups, work packages, planned activities, expected results, impact and overall timeline.`,
+        `Over the two days, partners presented their organisations and their experience in supporting informal caregivers, persons with disabilities and in adult education contexts. CONSULTIS, as project coordinator, presented the overall framework of BRIDGE, including its objectives, target groups, work packages, planned activities, expected results, impact and overall timeline.`,
         `Particular attention was given to the development of the Self-Help Learning and Support Programme, which will provide modules, lessons, practical resources and self-assessment tools to support informal caregivers of persons with disabilities.`,
-        `Under the guidance of BIST, partners also discussed the future BRIDGE Interactive Platform, which will integrate these resources into a multilingual and accessible digital environment designed to support autonomous learning, peer interaction and feedback collection.`,
+        `Under the guidance of BIST, partners also discussed the forthcoming BRIDGE Interactive Platform, which will integrate these resources into a multilingual and accessible digital environment designed to support autonomous learning, peer interaction and feedback collection.`,
         `The meeting also included a session on the dissemination and exploitation strategy, led by RUMO, focusing on target audiences, communication channels, multiplier events, synergies with partners’ networks and the sustainability of results.`,
         `This first Transnational Project Meeting marked the operational launch of BRIDGE and reinforced the consortium’s commitment to developing accessible, flexible and culturally adapted resources to empower informal caregivers, support professionals and contribute to more inclusive, sustainable and person-centred support systems.`,
       ],
@@ -171,10 +171,10 @@ export default {
   ],
 
   contacts: {
-    email: `info@inclusionteam.org`,
-    address: `1618, Sofia, Bulgaria, 24 Kukuryak str.,`,
+    email: `consultis@consultis.org`,
+    address: `Rua Calouste Gulbenkian, nº52, 5º andar, E7, 4050-144 Porto, Portugal,`,
     phoneLabel: `phone:`,
-    phones: [`+359 887 92 46 80`, `+359 898 68 68 70`],
+    phones: [`+351 220140405`],
   },
 
   /* UI chrome (not part of the provided texts) */
@@ -191,7 +191,7 @@ export default {
     exploreTitle: `Explore BRIDGE`,
     backTop: `Back to top`,
     cofunded: `Co-funded by the European Union`,
-    disclaimer: `Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them.`,
+    disclaimer: `Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the National Agency. Neither the European Union nor the granting authority can be held responsible for them.`,
     projectNo: `Project no. 2025-1-PT01-KA220-ADU-000353668`,
     rights: `© 2026 BRIDGE Project. All rights reserved.`,
     cookiePrefs: `Cookie preferences`,

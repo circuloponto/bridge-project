@@ -165,7 +165,7 @@ export default {
   ],
 
   contacts: {
-    email: `info@inclusionteam.org`,
+    email: `consultis@consultis.org`,
     address: `1618, Sofia, Bulgaria, 24 Kukuryak str.,`,
     phoneLabel: `phone:`,
     phones: [`+359 887 92 46 80`, `+359 898 68 68 70`],
@@ -185,7 +185,7 @@ export default {
     exploreTitle: `Explorați BRIDGE`,
     backTop: `Înapoi sus`,
     cofunded: `Cofinanțat de Uniunea Europeană`,
-    disclaimer: `Punctele de vedere și opiniile exprimate aparțin exclusiv autorului (autorilor) și nu reflectă în mod necesar punctele de vedere și opiniile Uniunii Europene sau ale autorității finanțatoare. Nici Uniunea Europeană și nici autoritatea finanțatoare nu pot fi considerate răspunzătoare pentru acestea.`,
+    disclaimer: `Finanțat de Uniunea Europeană. Punctele de vedere și opiniile exprimate aparțin autorului (autorilor) și nu reflectă în mod necesar poziția Uniunii Europene sau a Agenției Naționale pentru Gestionarea Programului Erasmus+ Educație și Formare. Nici Uniunea Europeană, nici Agenția Națională nu pot fi considerate responsabile pentru aceste opinii.`,
     projectNo: `Proiect nr. 2025-1-PT01-KA220-ADU-000353668`,
     rights: `© 2026 Proiectul BRIDGE. Toate drepturile rezervate.`,
     cookiePrefs: `Preferințe cookie`,

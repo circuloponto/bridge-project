@@ -216,9 +216,9 @@
   color: var(--ink);
 }
 
-.brand img {
-  width: 54px;
-  height: 54px;
+.brand__logo {
+  height: var(--logo-h);
+  width: auto;
   object-fit: contain;
 }
 
@@ -1607,6 +1607,9 @@
 
 .article__body h3 {
   font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  /* override the global `balance`: greedy wrapping fills the first line,
+     keeping "reunião" (PT) up on the top line instead of pushing it down */
+  text-wrap: wrap;
 }
 
 .article__body p {
@@ -1896,9 +1899,11 @@ a.contacts__item:hover .contacts__icon {
 
 /* Official POS badge is designed for light backgrounds — sit it on a
    white card so it reads correctly over the dark footer. */
+/* same rendered height as the BRIDGE logo; the white card lets the official
+   POS badge read correctly against the dark footer */
 .footer__eu-badge {
   width: auto;
-  height: 54px;
+  height: var(--logo-h);
   padding: 0.7rem 0.9rem;
   background: #fff;
   border-radius: 10px;
@@ -2252,15 +2257,15 @@ a.contacts__item:hover .contacts__icon {
 }
 
 /* Logo mark tips its hat on hover */
-.brand img {
+.brand__logo {
   transition:
     rotate 0.35s var(--ease-out),
     scale 0.35s var(--ease-out);
 }
 
-.brand:hover img {
-  rotate: -7deg;
-  scale: 1.08;
+.brand:hover .brand__logo {
+  rotate: -3deg;
+  scale: 1.04;
 }
 
 /* News thumbnails: light sweep on hover */

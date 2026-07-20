@@ -161,7 +161,7 @@ export default {
       paragraphs: [
         `Nos dias 20 e 21 de janeiro de 2026, realizou-se no Porto, Portugal, a primeira Reunião Transnacional do Projeto BRIDGE – Bridging Resources for Informal Disability careGiver Empowerment through digital tools, financiado pelo Programa Erasmus+ no âmbito da ação KA220-ADU – Parcerias de Cooperação no domínio da Educação de Adultos.`,
         `O encontro decorreu no espaço Atmosfera M, no Porto, e reuniu os parceiros do consórcio provenientes de Portugal, Bulgária, Lituânia e Roménia: CONSULTIS, AEIPS, RUMO, BIST, VRC e HAO. Esta primeira reunião constituiu um momento fundamental para consolidar a visão comum do projeto, alinhar procedimentos de gestão e qualidade, clarificar responsabilidades e definir os próximos passos de implementação.`,
-        `Ao longo dos dois dias, os parceiros apresentaram as respetivas organizações e experiências no apoio a cuidadores informais, pessoas com deficiência e contextos de educação de adultos. A CONSULTIS, enquanto entidade coordenadora, apresentou o enquadramento geral do BRIDGE, incluindo os seus objetivos, grupos-alvo, pacotes de trabalho, atividades previstas, resultados esperados, impacto e calendário global.`,
+        `Ao longo dos dois dias, os parceiros apresentaram as respetivas organizações e experiências no apoio a cuidadores informais e pessoas com deficiência, bem como em contextos de educação de adultos. A CONSULTIS, enquanto entidade coordenadora, apresentou o enquadramento geral do BRIDGE, incluindo os seus objetivos, grupos-alvo, pacotes de trabalho, atividades previstas, resultados esperados, impacto e calendário global.`,
         `Os trabalhos deram particular atenção ao desenvolvimento do Programa de Aprendizagem e Apoio em Formato de Autoajuda, que irá disponibilizar módulos, lições, recursos práticos e ferramentas de autoavaliação para apoiar cuidadores informais de pessoas com deficiência.`,
         `Sob a orientação da BIST, os parceiros discutiram ainda a futura Plataforma Interativa BRIDGE, que permitirá integrar estes recursos num ambiente digital multilingue, acessível e orientado para a aprendizagem autónoma, a interação entre pares e a recolha de feedback.`,
         `A reunião incluiu também uma sessão dedicada à estratégia de disseminação e exploração, dinamizada pela RUMO, com enfoque nos públicos-alvo, canais de comunicação, eventos multiplicadores, sinergias com as redes dos parceiros e sustentabilidade dos resultados.`,
@@ -171,10 +171,10 @@ export default {
   ],
 
   contacts: {
-    email: `info@inclusionteam.org`,
-    address: `1618, Sofia, Bulgaria, 24 Kukuryak str.,`,
+    email: `consultis@consultis.org`,
+    address: `Rua Calouste Gulbenkian, nº52, 5º andar, E7, 4050-144 Porto, Portugal,`,
     phoneLabel: `phone:`,
-    phones: [`+359 887 92 46 80`, `+359 898 68 68 70`],
+    phones: [`+351 220140405`],
   },
 
   /* Textos de interface (não fazem parte dos conteúdos fornecidos) */
@@ -191,7 +191,7 @@ export default {
     exploreTitle: `Explorar o BRIDGE`,
     backTop: `Voltar ao topo`,
     cofunded: `Cofinanciado pela União Europeia`,
-    disclaimer: `Os pontos de vista e as opiniões expressas são apenas do(s) autor(es) e não refletem necessariamente os da União Europeia ou da autoridade que concede o financiamento. Nem a União Europeia nem a autoridade que concede o financiamento podem ser responsabilizadas por eles.`,
+    disclaimer: `Financiado pela União Europeia. Os pontos de vista e as opiniões expressas são as do(s) autor(es) e não refletem necessariamente a posição da União Europeia ou da Agência Nacional para a Gestão do Programa Erasmus+ Educação e Formação. Nem a União Europeia nem a Agência Nacional podem ser tidos como responsáveis por essas opiniões.`,
     projectNo: `Projeto n.º 2025-1-PT01-KA220-ADU-000353668`,
     rights: `© 2026 Projeto BRIDGE. Todos os direitos reservados.`,
     cookiePrefs: `Preferências de cookies`,

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav.js'
 import { useLang } from '../i18n/index.jsx'
 import { EU_BADGE } from '../i18n/euBadge.js'
-import mark from '../assets/bridge-mark.png'
+import logo from '../assets/bridge-logo-full.png'
 
 export default function Footer() {
   const { t, lang } = useLang()
@@ -17,8 +17,7 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <span className="brand brand--footer">
-              <img src={mark} alt="" width="54" height="54" />
-              <span className="brand__name">BRIDGE</span>
+              <img src={logo} className="brand__logo" alt="BRIDGE" />
             </span>
             <p>{t.slogan}</p>
           </div>

@@ -27,7 +27,10 @@
   --font-display: 'Sora', var(--font-body);
 
   /* Rhythm */
-  --header-h: 4.5rem;
+  /* header bar must stay taller than --logo-h */
+  --header-h: 7rem;
+  /* shared height for the BRIDGE logo and the EU badge, so they always match */
+  --logo-h: 98px;
   --radius: 14px;
   --radius-lg: 22px;
   --container: 72rem;

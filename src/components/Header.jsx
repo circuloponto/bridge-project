@@ -5,15 +5,14 @@ import { ArrowUpRight, Check, Globe, Menu, Plus, X } from 'lucide-react'
 import { NAV_ITEMS, QUICK_LINKS, MORE_ITEMS } from '../nav.js'
 import { useLang } from '../i18n/index.jsx'
 import { LANGS } from '../i18n/locales.js'
-import mark from '../assets/bridge-mark.png'
+import logo from '../assets/bridge-logo-full.png'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
 function Brand() {
   return (
     <Link to="/" className="brand" aria-label="BRIDGE">
-      <img src={mark} alt="" width="54" height="54" />
-      <span className="brand__name">BRIDGE</span>
+      <img src={logo} className="brand__logo" alt="BRIDGE" />
     </Link>
   )
 }
@@ -198,8 +197,7 @@ export default function Header() {
       <div className="container menu-overlay__inner">
         <div className="menu-overlay__top">
           <span className="brand" aria-hidden="true">
-            <img src={mark} alt="" width="54" height="54" />
-            <span className="brand__name">BRIDGE</span>
+            <img src={logo} className="brand__logo" alt="" />
           </span>
           <button type="button" className="menu-close" onClick={() => setOpen(false)}>
             <X size={18} aria-hidden="true" />
